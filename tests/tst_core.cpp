@@ -717,7 +717,7 @@ private slots:
 
     void preferences()
     {
-        const QString defaults = QStringLiteral(BLESS_SOURCE_DIR "/data/default-preferences.xml");
+        const QString defaults = QStringLiteral(BLESS_SOURCE_DIR "/resources/default-preferences.xml");
         const QString user = m_dir.filePath(QStringLiteral("config/preferences.xml"));
         {
             Preferences p(defaults, user);

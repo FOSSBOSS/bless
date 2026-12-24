@@ -35,8 +35,8 @@ The tests need no display, and don't touch your settings.
 - `src/core` has the parts that don't know about windows: the buffer with its undo history, saving,
   searching, exporting and settings.
 - `src/gui` has the hex view, the main window, the bars and the dialogs.
-- `resources` has the help text and the desktop file. The layouts, the font, the icon and the default
-  preferences come from `../data`, which the original uses too.
+- `resources` has the help text, the desktop file, the layouts, the font, the images and the default
+  preferences. All but the first two are from the original.
 
 ## Differences from the original
 
@@ -49,4 +49,4 @@ The tests need no display, and don't touch your settings.
 ## License
 
 GNU General Public License, version 2 or later, like the original. Copyright 2004 - 2020 Alexandros Frantzis
-and contributors. The font is under the license described in `../data/README.bless-courier`.
+and contributors. The font is under the license described in `resources/fonts/README.bless-courier`.

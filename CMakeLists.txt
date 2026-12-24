@@ -77,7 +77,7 @@ include(GNUInstallDirs)
 install(TARGETS bless-qt RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 if(UNIX AND NOT APPLE)
     install(FILES resources/bless-qt.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
-    install(FILES ../data/bless-48x48.png RENAME bless-qt.png
+    install(FILES resources/images/bless.png RENAME bless-qt.png
             DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/48x48/apps)
 endif()
 

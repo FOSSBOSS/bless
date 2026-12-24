@@ -1,13 +1,13 @@
 <RCC>
     <qresource prefix="/">
-        <file alias="default-preferences.xml">../../data/default-preferences.xml</file>
-        <file alias="fonts/bless-courier.ttf">../../data/bless-courier.ttf</file>
-        <file alias="images/bless.png">../../data/bless-48x48.png</file>
-        <file alias="images/about.png">../../data/bless-about.png</file>
-        <file alias="layouts/bless-default.layout">../../data/bless-default.layout</file>
-        <file alias="layouts/bless-16-bytes-per-row.layout">../../data/bless-16-bytes-per-row.layout</file>
-        <file alias="layouts/bless-all-number-bases.layout">../../data/bless-all-number-bases.layout</file>
-        <file alias="layouts/bless-binary-ascii.layout">../../data/bless-binary-ascii.layout</file>
+        <file>default-preferences.xml</file>
+        <file>fonts/bless-courier.ttf</file>
+        <file>images/bless.png</file>
+        <file>images/about.png</file>
+        <file>layouts/bless-default.layout</file>
+        <file>layouts/bless-16-bytes-per-row.layout</file>
+        <file>layouts/bless-all-number-bases.layout</file>
+        <file>layouts/bless-binary-ascii.layout</file>
         <file>help.html</file>
     </qresource>
 </RCC>
