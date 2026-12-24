@@ -1,0 +1,142 @@
+<html>
+<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>Bless Help</title>
+<style>
+h1 { font-size: x-large; } h2 { font-size: large; } h3 { font-size: medium; }
+td, th { padding: 2px 10px 2px 0; } th { text-align: left; }
+</style></head>
+<body>
+<h1>Bless</h1>
+<p>Bless is a hex editor: it shows and edits files as sequences of bytes. Only the parts of a file that are
+needed are read, so very large files open at once.</p>
+<p><a href="#files">Files</a> · <a href="#view">The data view</a> · <a href="#edit">Editing</a> ·
+<a href="#search">Searching and replacing</a> · <a href="#tools">Tools</a> · <a href="#export">Exporting</a> ·
+<a href="#prefs">Preferences and settings</a> · <a href="#layouts">Layouts</a> · <a href="#keys">Keyboard</a></p>
+
+<h2><a name="files"></a>Files</h2>
+<p>Each file has a tab. An asterisk after its name means that it has unsaved changes. You can also open files by
+dropping them on the window or by naming them on the command line: <code>bless-qt file1 file2</code>.</p>
+<p>If you have only overwritten bytes, <i>Save</i> writes the changes straight into the file. If bytes have moved
+because you inserted or deleted some, a complete copy is written first and then takes the place of the old file,
+so there must be enough free space for both.</p>
+<p>If another program changes a file that is open, a bar appears with a choice: <i>Reload</i> reads the file again
+and discards your changes, and <i>Ignore</i> goes on with what you have.</p>
+
+<h2><a name="view"></a>The data view</h2>
+<p>The view consists of areas that show the same bytes in different ways: as hexadecimal, decimal, octal or binary
+numbers, or as text. What you type goes to the area that has the focus, which is the one with a vertical line
+in its cursor. Press Tab or click on another area to move the focus.</p>
+<p>Choose which areas there are, and their colors, with <i>View → Layouts</i>.</p>
+
+<h2><a name="edit"></a>Editing</h2>
+<p>Type the digits of a byte in a number area, or characters in the text area. Digits that make no sense in the
+area are ignored. The Insert key, or a click on INS or OVR in the status bar, switches between inserting new
+bytes and overwriting the present ones.</p>
+<h3>Selecting</h3>
+<p>Drag with the mouse, hold Shift while you move the cursor or click, or use <i>Edit → Select Range</i>. There,
+the second field takes either the last offset or a length with a sign: from 100 to +16 selects the 16 bytes
+that start at 100, and to −16 the 16 bytes that end there.</p>
+<p>If at most 1024 bytes are selected, all other places with the same bytes are highlighted.</p>
+<h3>Offsets</h3>
+<p>Numbers that begin with <code>0x</code> are hexadecimal, those that begin with <code>0</code> are octal, and all
+others are decimal. Click on the offset or the selection in the status bar to change the number base there.</p>
+<h3>Copying and pasting</h3>
+<p>Between Bless windows, bytes are copied as they are. Other programs get them as text, in the format of the area
+that has the focus. In the same way, pasted text is taken for numbers if it fits the area, and inserted as text
+if it doesn't.</p>
+
+<h2><a name="search"></a>Searching and replacing</h2>
+<p>Enter the bytes in any of the formats in the list. Numbers are separated by spaces; hexadecimal digits can also
+be written without any. If something is selected when you open the bar, it becomes the search pattern. Leave
+the replacement empty to delete what is found. Press Escape to close the bar.</p>
+
+<h2><a name="tools"></a>Tools</h2>
+<p>The <i>Conversion Table</i> shows the bytes at the cursor as numbers of several types.</p>
+<p><i>Bitwise Operations</i> combines the selected bytes with others by AND, OR or XOR, repeating the operand as
+often as necessary, or inverts them with NOT. If nothing is selected, it changes as many bytes from the cursor
+on as the operand has. The menu that opens with the right mouse button can repeat the operation.</p>
+
+<h2><a name="export"></a>Exporting</h2>
+<p><i>File → Export</i> writes bytes to a text or HTML file, following a pattern. The pattern is repeated until all
+the bytes have been written. Text in it is copied as it is, with <code>\n</code> for a new line and
+<code>\t</code> for a tab. Commands stand between percent signs. They have a capital letter, may have parameters
+in small letters, and each letter can be followed by a value in quotes.</p>
+<table>
+<tr><th>Letter</th><th>Meaning</th><th>If left out</th></tr>
+<tr><td><code>E</code></td><td>Write this many bytes</td><td>1</td></tr>
+<tr><td>&nbsp;&nbsp;<code>p</code></td><td>Text before each byte</td><td>nothing</td></tr>
+<tr><td>&nbsp;&nbsp;<code>s</code></td><td>Text after each byte</td><td>nothing</td></tr>
+<tr><td>&nbsp;&nbsp;<code>x</code></td><td>Text between bytes</td><td>nothing</td></tr>
+<tr><td>&nbsp;&nbsp;<code>e</code></td><td>What to write for bytes missing in the last row</td><td>a space</td></tr>
+<tr><td>&nbsp;&nbsp;<code>t</code></td><td>Format</td><td>H</td></tr>
+<tr><td><code>I</code></td><td>Skip this many bytes</td><td>1</td></tr>
+<tr><td><code>O</code></td><td>Write the offset with this many digits</td><td>8</td></tr>
+<tr><td>&nbsp;&nbsp;<code>t</code></td><td>Format</td><td>H</td></tr>
+</table>
+<p>The formats are <code>H</code> and <code>h</code> for hexadecimal with capital or small letters, <code>D</code>
+for decimal, <code>O</code> for octal, <code>B</code> for binary and <code>A</code> for text. After a group in
+square brackets, the export goes back to the byte where the group began, so that the same bytes can be written
+in two ways.</p>
+<p>For example, this writes the offset, 8 bytes and the same bytes as text in each line:</p>
+<pre>[%O"6"t"h"%  %E"8"x" "e"  "%]  %E"8"t"A"%\n</pre>
+
+<h2><a name="prefs"></a>Preferences and settings</h2>
+<p>Bless keeps its settings in <code>~/.config/bless</code>, or <code>bless</code> in the directory that
+<code>XDG_CONFIG_HOME</code> names. They are the same files that the original Bless uses:</p>
+<table>
+<tr><td><code>preferences.xml</code></td><td>The preferences</td></tr>
+<tr><td><code>history.xml</code></td><td>Recently opened files</td></tr>
+<tr><td><code>last.session</code></td><td>What was open the last time</td></tr>
+<tr><td><code>export_patterns</code></td><td>Saved export patterns, one in each line</td></tr>
+<tr><td><code>layouts/</code></td><td>Your own layouts</td></tr>
+</table>
+
+<h2><a name="layouts"></a>Layouts</h2>
+<p>To make your own layout, write a file whose name ends in <code>.layout</code> and put it in
+<code>~/.config/bless/layouts</code>. It lists the areas from left to right:</p>
+<pre>&lt;layout&gt;
+  &lt;area type="offset"/&gt;
+  &lt;area type="separator"/&gt;
+  &lt;area type="hexadecimal"&gt;
+    &lt;grouping&gt;2&lt;/grouping&gt;
+    &lt;display&gt;
+      &lt;font&gt;Monospace 11&lt;/font&gt;
+      &lt;oddrow&gt;
+        &lt;evencolumn&gt;&lt;background&gt;#eeeeee&lt;/background&gt;&lt;/evencolumn&gt;
+        &lt;oddcolumn&gt;&lt;foreground&gt;blue&lt;/foreground&gt;&lt;/oddcolumn&gt;
+      &lt;/oddrow&gt;
+    &lt;/display&gt;
+  &lt;/area&gt;
+  &lt;area type="ascii"/&gt;
+&lt;/layout&gt;</pre>
+<p>The types are <code>offset</code>, <code>separator</code>, <code>hexadecimal</code>, <code>decimal</code>,
+<code>octal</code>, <code>binary</code> and <code>ascii</code>. An area can contain:</p>
+<table>
+<tr><td><code>bpr</code></td><td>The highest number of bytes in a row. Without it, rows fill the window. The smallest
+number applies to all areas, rounded down to whole groups.</td></tr>
+<tr><td><code>grouping</code></td><td>The number of bytes without spaces between them</td></tr>
+<tr><td><code>case</code></td><td><code>upper</code> or <code>lower</code>, for hexadecimal digits</td></tr>
+<tr><td><code>bytes</code></td><td>The size of offsets in bytes, normally 4. It grows if a file needs more.</td></tr>
+<tr><td><code>display</code></td><td>The font and the colors</td></tr>
+</table>
+<p>Colors are set inside <code>evenrow</code> and <code>oddrow</code>, for <code>evencolumn</code>,
+<code>oddcolumn</code>, <code>selectedcolumn</code> and <code>patternmatchcolumn</code>, as
+<code>foreground</code> and <code>background</code>. They are names, such as <code>dark red</code>, or numbers,
+such as <code>#ff004e</code>. The first row and column count as even.</p>
+
+<h2><a name="keys"></a>Keyboard</h2>
+<table>
+<tr><td>Tab, Shift+Tab</td><td>Go to the next or previous area</td></tr>
+<tr><td>Home, End</td><td>Go to the beginning or the end of the file</td></tr>
+<tr><td>Insert</td><td>Insert or overwrite</td></tr>
+<tr><td>Ctrl+Z, Ctrl+Shift+Z</td><td>Undo and redo</td></tr>
+<tr><td>Ctrl+Shift+C</td><td>Copy the offset of the cursor, or both ends of the selection</td></tr>
+<tr><td>Ctrl+Shift+R</td><td>Select a range</td></tr>
+<tr><td>Ctrl+F, Ctrl+R</td><td>Find and replace</td></tr>
+<tr><td>F3, Shift+F3</td><td>Find the next or previous match</td></tr>
+<tr><td>Ctrl+G</td><td>Go to an offset</td></tr>
+<tr><td>Ctrl+B, Ctrl+Shift+B</td><td>Open the bitwise operations, or perform the chosen one</td></tr>
+<tr><td>Ctrl+Shift+L</td><td>Choose a layout</td></tr>
+<tr><td>Alt+1 to Alt+9</td><td>Go to a tab</td></tr>
+<tr><td>Alt+Left, Alt+Right</td><td>Go to the previous or next tab</td></tr>
+</table>
+</body></html>

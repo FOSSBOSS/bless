@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Bless Hex Editor (Qt)
+GenericName=Hex Editor
+Comment=Edit binary files
+Exec=bless-qt %F
+Icon=bless-qt
+Terminal=false
+Categories=Qt;Development;
+MimeType=application/octet-stream;
