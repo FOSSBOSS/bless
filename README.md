@@ -24,6 +24,15 @@ To install it in `/usr/local`, together with an entry in the applications menu:
 
 If both versions of Qt are there, Qt 6 is used. Add `-DBLESS_QT_VERSION=5` to the first command to use Qt 5.
 
+## Making a package
+
+For Debian, Ubuntu and Linux Mint, with `qtbase5-dev` installed:
+
+    cmake -B build-deb -DCMAKE_BUILD_TYPE=Release -DBLESS_QT_VERSION=5
+    cmake --build build-deb -j --target package
+
+This makes `build-deb/bless-qt_<version>_amd64.deb`. It is made with Qt 5 because that works on more releases.
+
 ## Testing
 
     ctest --test-dir build --output-on-failure
@@ -49,4 +58,4 @@ The tests need no display, and don't touch your settings.
 ## License
 
 GNU General Public License, version 2 or later, like the original. Copyright 2004 - 2020 Alexandros Frantzis
-and contributors. The font is under the license described in `resources/fonts/README.bless-courier`.
+and contributors. `resources/fonts/README.bless-courier` says where the font comes from.

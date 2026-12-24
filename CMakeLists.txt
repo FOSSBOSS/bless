@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(bless-qt VERSION 0.6.3 LANGUAGES CXX)
+project(bless-qt VERSION 0.67 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -79,9 +79,39 @@ if(UNIX AND NOT APPLE)
     install(FILES resources/bless-qt.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
     install(FILES resources/images/bless.png RENAME bless-qt.png
             DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/48x48/apps)
+    install(FILES resources/copyright DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/bless-qt)
 endif()
 
 if(BLESS_BUILD_TESTS)
     enable_testing()
     add_subdirectory(tests)
+endif()
+
+# "cmake --build <dir> --target package" makes a package for Debian, Ubuntu and Mint.
+if(UNIX AND NOT APPLE)
+    set(CPACK_GENERATOR DEB)
+    set(CPACK_PACKAGE_NAME bless-qt)
+    set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "hex editor for files of any size (Qt version)")
+    set(CPACK_DEBIAN_PACKAGE_DESCRIPTION
+"Bless shows and edits files as sequences of bytes, in several number bases and
+as text. It has unlimited undo, fast searching and replacing, tabs, customizable
+layouts, a conversion table, bitwise operations and export to text and HTML.
+.
+This is a port of the original Bless to C++ and Qt, which doesn't need Mono.")
+    set(CPACK_DEBIAN_FILE_NAME DEB-DEFAULT)
+    set(CPACK_DEBIAN_PACKAGE_MAINTAINER "FOSSBOSS <FOSSBOSS@users.noreply.github.com>")
+    set(CPACK_DEBIAN_PACKAGE_HOMEPAGE "https://github.com/FOSSBOSS/bless")
+    set(CPACK_DEBIAN_PACKAGE_SECTION editors)
+    if(QT STREQUAL "Qt5")
+        # Newer releases provide these names too, so one package works on all of them.
+        set(CPACK_DEBIAN_PACKAGE_DEPENDS "libc6 (>= 2.34), libstdc++6 (>= 11), libgcc-s1, \
+libqt5core5a (>= 5.15.1), libqt5gui5 (>= 5.15.1) | libqt5gui5-gles (>= 5.15.1), libqt5widgets5 (>= 5.15.1)")
+        set(CPACK_DEBIAN_PACKAGE_RECOMMENDS libqt5svg5)
+    else()
+        set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
+    endif()
+    set(CPACK_STRIP_FILES ON)
+    set(CPACK_INSTALL_DEFAULT_DIRECTORY_PERMISSIONS
+        OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE)
+    include(CPack)
 endif()
